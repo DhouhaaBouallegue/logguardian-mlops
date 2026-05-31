@@ -1,0 +1,15 @@
+{
+  "backup_version": "20260516_121530",
+  "backup_date": "2026-05-16T12:15:30.512852",
+  "dataset": "Spark",
+  "models_backed_up": [
+    "bilstm_spark.pth",
+    "logbert_spark_model.pth",
+    "logbert_spark_metrics.json",
+    "sprint7_comparison_summary.json",
+    "sprint7_model_comparison.csv"
+  ],
+  "data_version": "20260516_121530",
+  "best_model": "BiLSTM",
+  "best_model_f1": 0.4706
+}

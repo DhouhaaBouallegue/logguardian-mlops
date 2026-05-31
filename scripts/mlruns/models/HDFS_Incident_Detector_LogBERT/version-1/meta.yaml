@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779391560583
+current_stage: Staging
+description: null
+last_updated_timestamp: 1779391560646
+name: HDFS_Incident_Detector_LogBERT
+run_id: 0625b3414b3f44f58a70cf1c17de04a0
+run_link: null
+source: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/0625b3414b3f44f58a70cf1c17de04a0/artifacts/model
+status: READY
+status_message: null
+storage_location: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/0625b3414b3f44f58a70cf1c17de04a0/artifacts/model
+user_id: null
+version: 1

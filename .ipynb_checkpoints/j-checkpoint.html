@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogGuardian | Espace Personnel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <div class="logo">Log<span>Guardian</span></div>
+        <nav class="sidebar-nav">
+            <button onclick="showSection('profile')" class="nav-item active" id="nav-profile">👤 Mon Profil</button>
+            <button onclick="showSection('analytics')" class="nav-item" id="nav-analytics">📊 Dashboard IA</button>
+            <button onclick="showSection('prediction')" class="nav-item" id="nav-prediction">🔮 Prédiction Live</button>
+            <button onclick="showSection('history')" class="nav-item" id="nav-history">📜 Historique</button>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="window.location.href='index.html'">Déconnexion</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        
+        <section id="section-profile" class="dashboard-section">
+            <h1>Mon Profil</h1>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar">JD</div>
+                    <div>
+                        <h3>John Doe</h3>
+                        <p>Ingénieur Cloud / DevOps</p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <p><strong>Email:</strong> john.doe@company.io</p>
+                    <p><strong>Rôle:</strong> Administrateur Système</p>
+                    <p><strong>Dernière connexion:</strong> Aujourd'hui, 10:45</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-analytics" class="dashboard-section hidden">
+            <h1>État du Système (AIOps)</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Précision Modèle</h4>
+                    <div class="stat-value">98.2%</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Anomalies 24h</h4>
+                    <div class="stat-value text-red">12</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Version Modèle</h4>
+                    <div class="stat-value text-purple">v2.4.1 (MLflow)</div>
+                </div>
+            </div>
+            <div class="chart-placeholder">
+                <p>[ Graphique de Data Drift - Integration EvidentlyAI ]</p>
+            </div>
+        </section>
+
+        <section id="section-prediction" class="dashboard-section hidden">
+            <h1>Prédiction en Temps Réel</h1>
+            <div class="prediction-container">
+                <p>Analysez un log HDFS instantanément via l'API FastAPI.</p>
+                <textarea id="dashLogInput" placeholder="Entrez la ligne de log ici..."></textarea>
+                <button class="btn-primary" onclick="runDashboardPrediction()">Lancer l'analyse</button>
+                <div id="dashResult" class="result-display">Prêt pour l'analyse.</div>
+            </div>
+        </section>
+
+        <section id="section-history" class="dashboard-section hidden">
+            <h1>Historique des Alertes</h1>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type de Log</th>
+                        <th>Score d'Anomalie</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2026-05-12 09:15</td>
+                        <td>HDFS_DataNode</td>
+                        <td>0.98</td>
+                        <td><span class="badge danger">Critique</span></td>
+                    </tr>
+                    <tr>
+                        <td>2026-05-11 22:40</td>
+                        <td>HDFS_NameNode</td>
+                        <td>0.02</td>
+                        <td><span class="badge success">Normal</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

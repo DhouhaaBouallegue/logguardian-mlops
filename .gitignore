@@ -1,0 +1,15 @@
+# Base de données SQLite locale
+*.db
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+venv/
+.venv/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "vocab_size": 489,
+  "embedding_dim": 128,
+  "hidden_dim": 256,
+  "num_layers": 2,
+  "num_classes": 2,
+  "dropout": 0.3,
+  "bidirectional": true
+}

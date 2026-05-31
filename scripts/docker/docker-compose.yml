@@ -1,0 +1,43 @@
+services:
+  frontend:
+    container_name: logguardian-frontend
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    restart: always
+
+  hdfs-api:
+    container_name: hdfs-bilstm-api
+    build:
+      context: .
+      dockerfile: Dockerfile.hdfs
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      - CUDA_VISIBLE_DEVICES=
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  spark-api:
+    container_name: spark-detector-api
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    ports:
+      - "8001:8000"
+    restart: always
+    environment:
+      - CUDA_VISIBLE_DEVICES=
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

@@ -1,0 +1,64 @@
+# Kubernetes Deployment pour l'API BiLSTM
+# SPRINT 10 - MLOps Project
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bilstm-api
+  namespace: default
+  labels:
+    app: bilstm-api
+    component: anomaly-detection
+    version: v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: bilstm-api
+  template:
+    metadata:
+      labels:
+        app: bilstm-api
+        component: anomaly-detection
+        version: v1
+    spec:
+      containers:
+      - name: bilstm-api
+        image: bilstm-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 0
+          periodSeconds: 5
+          failureThreshold: 30

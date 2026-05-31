@@ -1,0 +1,36 @@
+{
+  "comparison_date": "2026-05-16 11:54:15",
+  "best_model": "BiLSTM",
+  "best_model_score": 0.6332654600301659,
+  "n_models_compared": 2,
+  "criteria_weights": {
+    "f1_score": 0.4,
+    "auc_roc": 0.25,
+    "recall": 0.2,
+    "precision": 0.1,
+    "accuracy": 0.05
+  },
+  "model_scores": {
+    "BiLSTM": 0.6332654600301659,
+    "LogBERT": 0.43343063541205956
+  },
+  "model_metrics": {
+    "BiLSTM": {
+      "accuracy": 0.7692307692307693,
+      "precision": 0.3333333333333333,
+      "recall": 0.8,
+      "f1_score": 0.47058823529411764,
+      "auc_roc": 0.8529411764705882
+    },
+    "LogBERT": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.21428571428571427,
+      "recall": 0.6,
+      "f1_score": 0.3157894736842105,
+      "auc_roc": 0.5294117647058824
+    }
+  },
+  "mlflow_run_id": "afb9d3e9ca884a638a0652d1fe1ab888",
+  "mlflow_experiment": "Spark_Incident_Prediction",
+  "mlflow_registry": "Spark_Incident_Detector"
+}

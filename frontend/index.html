@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogGuardian | AIOps Incident Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Log<span>Guardian</span></div>
+       
+        <button class="btn-primary" onclick="window.location.href='auth.html'">S'inscrire</button>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>"Anticiper la faille, garantir la continuité."</h1>
+            <p class="about-text">
+                LogGuardian est une solution de pointe alliant <strong>MLOps</strong> et <strong>AIOps</strong> pour la surveillance proactive des infrastructures critiques. 
+                Grâce à un pipeline CI/CD intégré et Kubernetes, nous transformons vos logs en insights prédictifs.
+            </p>
+            
+        </div>
+    </header>
+
+    <section class="prediction-demo">
+        <div class="container">
+            <h2>Testez l'Analyseur de Logs</h2>
+            <div class="terminal">
+                <div class="terminal-header">FastAPI Endpoint: /predict</div>
+                <div class="terminal-body">
+                    <div class="input-container">
+                        <input type="text" id="logInput" placeholder="Collez un log système ici (ex: 081109 203518 143 INFO dfs.DataNode$DataXceiver)...">
+                        <button class="btn-analyser" onclick="simulatePrediction()">Analyser le log</button>
+                    </div>
+
+                    <div class="terminal-divider"><span>OU IMPORTER UN FICHIER</span></div>
+
+                    <div class="file-upload-zone">
+                        <input type="file" id="logFileInput" accept=".txt,.log" onchange="handleLogFileUpload(event)">
+                        <label for="logFileInput" class="btn-secondary">
+                            📁 Choisir un fichier (.txt, .log)
+                        </label>
+                        <span id="fileNameDisplay" class="file-name-text">Aucun fichier choisi</span>
+                    </div>
+
+                    <div id="result" class="result-box">En attente d'entrée...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stack">
+        <div class="container">
+            <h3>Propulsé par la Stack MLOps</h3>
+            <div class="logos">
+                <span>Docker</span> • <span>Kubernetes</span> • <span>MLflow</span> • <span>DVC</span> • <span>FastAPI</span> 
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 LogGuardian - Projet MLOps Incident Prediction</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

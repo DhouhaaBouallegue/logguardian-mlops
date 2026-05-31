@@ -1,0 +1,19 @@
+# Kubernetes Service pour l'API BiLSTM
+# SPRINT 10 - MLOps Project
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: bilstm-api-service
+  namespace: default
+  labels:
+    app: bilstm-api
+spec:
+  selector:
+    app: bilstm-api
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
+  type: LoadBalancer

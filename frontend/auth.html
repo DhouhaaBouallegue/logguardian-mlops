@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogGuardian | Authentification</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- SDK Google -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo">Log<span>Guardian</span></div>
+                <div class="auth-toggle">
+                    <button id="loginTab" class="active" onclick="toggleAuth('login')">Connexion</button>
+                    <button id="signupTab" onclick="toggleAuth('signup')">Inscription</button>
+                </div>
+            </div>
+
+            <!-- SECTION CONNEXION -->
+            <div id="loginSection">
+                <!-- Sous-onglets Email / Téléphone -->
+
+                <!-- Authentification Sociale uniquement pour la connexion -->
+                <div class="social-auth">
+                    <div id="g_id_onload"
+                         data-client_id="206436809710-i7eab0ripqkg9quff9rqgm528mqfdn9k.apps.googleusercontent.com"
+                         data-callback="handleCredentialResponse">
+                    </div>
+                    <div class="g_id_signin" 
+                         data-type="standard" 
+                         data-shape="rectangular" 
+                         data-theme="outline" 
+                         data-text="signin_with" 
+                         data-size="large" 
+                         data-width="100%">
+                    </div>
+                    <div class="divider"><span>OU</span></div>
+                </div>
+
+                <!-- Formulaire connexion : UN seul champ email OU téléphone -->
+                <div id="loginForm">
+                    <div class="input-group">
+                        <label>Email ou Numéro de téléphone</label>
+                        <input type="text" id="login-identifier" placeholder="john@company.com  ou  +216...">
+                    </div>
+                    <div class="input-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="login-pass" placeholder="••••••••">
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="faireConnexion()" style="width:100%;margin-top:10px;">Se connecter</button>
+
+                    <div style="text-align:center;margin-top:14px;">
+                        <button type="button" class="btn-forgot-btn" onclick="window.location.href='reset.html'"> Mot de passe oublié </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION INSCRIPTION (Tous les champs) -->
+            <form id="signupForm" class="hidden">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Nom</label>
+                        <input type="text" id="reg-nom" placeholder="Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Prénom</label>
+                        <input type="text" id="reg-prenom" placeholder="John" required>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Numéro de téléphone</label>
+                        <input type="tel" id="reg-tel" placeholder="+216..." required>
+                    </div>
+                    <div class="input-group">
+                        <label>Pays</label>
+                        <input type="text" id="reg-pays" placeholder="Tunisie" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Professionnel</label>
+                    <input type="email" id="reg-email" placeholder="john@company.com" required>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Organisation</label>
+                        <input type="text" id="reg-org" placeholder="Esprit Tech" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Nom Société</label>
+                        <input type="text" id="reg-soc" placeholder="LogGuardian Inc" required>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Date de Naissance</label>
+                        <input type="date" id="reg-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Genre</label>
+                        <select id="reg-genre" required>
+                            <option value="">Sélectionner</option>
+                            <option value="Homme">Homme</option>
+                            <option value="Femme">Femme</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="reg-pass" placeholder="••••••••" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirmer</label>
+                        <input type="password" id="reg-pass-confirm" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Créer mon compte</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

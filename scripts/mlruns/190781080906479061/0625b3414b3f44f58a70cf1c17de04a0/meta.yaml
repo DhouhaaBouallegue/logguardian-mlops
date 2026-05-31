@@ -1,0 +1,15 @@
+artifact_uri: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/0625b3414b3f44f58a70cf1c17de04a0/artifacts
+end_time: 1779391560256
+entry_point_name: ''
+experiment_id: '190781080906479061'
+lifecycle_stage: active
+run_id: 0625b3414b3f44f58a70cf1c17de04a0
+run_name: Track_LogBERT
+run_uuid: 0625b3414b3f44f58a70cf1c17de04a0
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779391560125
+status: 3
+tags: []
+user_id: Nourella

@@ -1,0 +1,44 @@
+FROM python:3.10-slim
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+# Force PyTorch en mode CPU — désactive toute tentative de charger les composants CUDA
+ENV CUDA_VISIBLE_DEVICES=""
+ENV TORCH_CUDA_ARCH_LIST=""
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    gcc g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+COPY wheels/ ./wheels/
+
+# 🧠 Règle définitivement le crash libcublas en téléchargeant la version pure CPU de PyTorch
+RUN pip install --no-cache-dir torch==2.0.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+
+# 📦 Installation locale des autres paquets (psycopg2-binary a été SUPPRIMÉ !)
+RUN pip install --no-cache-dir --no-index --find-links=./wheels \
+    fastapi==0.104.0 \
+    uvicorn==0.23.2 \
+    pydantic==2.4.0 \
+    "numpy>=1.24.3" \
+    python-multipart==0.0.6
+
+# 📄 Copie du script d'API principal
+COPY api.py .
+
+# 🧠 ARTEFACTS DU MODÈLE HDFS (BiLSTM)
+# On ne copie que les fichiers liés à HDFS pour ce conteneur
+COPY bilstm_model.pth .
+COPY bilstm_config.pkl .
+
+EXPOSE 8000
+
+# Healthcheck résilient qui interroge l'API en local pour s'assurer qu'elle tourne
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" || exit 1
+
+# Lancement du serveur Uvicorn
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

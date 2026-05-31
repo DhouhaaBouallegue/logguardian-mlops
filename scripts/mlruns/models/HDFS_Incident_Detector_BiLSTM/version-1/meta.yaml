@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1779391560778
+current_stage: Staging
+description: null
+last_updated_timestamp: 1779391560853
+name: HDFS_Incident_Detector_BiLSTM
+run_id: 187368071ab64dd5b58fbcfb35d8891e
+run_link: null
+source: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/187368071ab64dd5b58fbcfb35d8891e/artifacts/model
+status: READY
+status_message: null
+storage_location: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/187368071ab64dd5b58fbcfb35d8891e/artifacts/model
+user_id: null
+version: 1

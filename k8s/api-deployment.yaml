@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: logguardian-api
+  template:
+    metadata:
+      labels:
+        app: logguardian-api
+    spec:
+      containers:
+      - name: logguardian-api
+        image: logguardian-api:v1
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-service
+spec:
+  type: NodePort
+  selector:
+    app: logguardian-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30001

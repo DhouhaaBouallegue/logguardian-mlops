@@ -1,0 +1,15 @@
+artifact_uri: file:C:\Users\boura\pfev2\scripts\mlruns/190781080906479061/e829139f5a8848458d202bf66ec259e7/artifacts
+end_time: 1779391022004
+entry_point_name: ''
+experiment_id: '190781080906479061'
+lifecycle_stage: active
+run_id: e829139f5a8848458d202bf66ec259e7
+run_name: Best_Model_BiLSTM
+run_uuid: e829139f5a8848458d202bf66ec259e7
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779391021859
+status: 3
+tags: []
+user_id: Nourella

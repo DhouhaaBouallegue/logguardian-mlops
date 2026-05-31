@@ -1,0 +1,14 @@
+{
+  "version": "20260516_121530",
+  "date": "2026-05-16T12:15:30.426914",
+  "dataset": "Spark",
+  "files": [
+    "X_train.npy",
+    "X_test.npy",
+    "y_train.npy",
+    "y_test.npy",
+    "sprint3_metadata.json"
+  ],
+  "description": "Versioning des donn\u00e9es Spark",
+  "source": "Sprint 3 - Feature Engineering"
+}

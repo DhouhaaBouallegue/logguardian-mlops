@@ -1,0 +1,18 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.10.9
+- pip<=26.1
+- pip:
+  - mlflow==2.10.0
+  - astunparse==1.6.3
+  - cloudpickle==2.2.1
+  - numpy==1.24.3
+  - opt-einsum==3.4.0
+  - packaging==23.2
+  - pandas==2.3.3
+  - pydot==4.0.1
+  - pyyaml==6.0.3
+  - torch==2.0.1
+  - tqdm==4.67.3
+name: mlflow-env

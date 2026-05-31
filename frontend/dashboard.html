@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogGuardian | Espace Personnel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <header class="top-nav">
+        <div class="logo">Log<span>Guardian</span></div>
+        <nav class="horizontal-nav">
+            <button onclick="showSection('profile')" class="nav-item active" id="nav-profile">👤 Mon Profil</button>
+            <button onclick="showSection('analytics')" class="nav-item" id="nav-analytics">📊 Dashboard IA</button>
+            <button onclick="showSection('prediction')" class="nav-item" id="nav-prediction">🔮 Prédiction Live</button>
+            <button onclick="showSection('history')" class="nav-item" id="nav-history">📜 Historique</button>
+        </nav>
+        <button class="btn-logout" onclick="window.location.href='index.html'">Déconnexion</button>
+    </header>
+
+    <div class="main-wrapper">
+        
+
+        <main class="content">
+            
+            <section id="section-profile" class="dashboard-section">
+                <div class="profile-layout">
+                    <div class="profile-sidebar-info">
+                        <div class="avatar-large" id="prof-avatar">BD</div>
+                        <h2 id="prof-full-name">Ben Ali Ahmed</h2>
+                
+                        <span class="badge-status">Compte Vérifié</span>
+                    </div>
+                    
+                    <div class="profile-details-grid">
+                        <div class="info-card">
+                            <label>Informations Personnelles</label>
+                            <div class="info-row"><span>Nom:</span> <strong id="prof-nom">Ben Ali</strong></div>
+                            <div class="info-row"><span>Prénom:</span> <strong id="prof-prenom">Ahmed</strong></div>
+                            <div class="info-row"><span>Genre:</span> <strong id="prof-genre">Masculin</strong></div>
+                            <div class="info-row"><span>Date de Naissance:</span> <strong id="prof-date">15/05/2001</strong></div>
+                        </div>
+
+                        <div class="info-card">
+                            <label>Contact & Professionnel</label>
+                            <div class="info-row"><span>Email:</span> <strong id="prof-email">ahmed@gmail.com</strong></div>
+                            <div class="info-row"><span>Téléphone:</span> <strong id="prof-tel">+216900000006</strong></div>
+                            <div class="info-row"><span>Organisation:</span> <strong id="prof-org">Non spécifiée</strong></div>
+                            <div class="info-row"><span>Société:</span> <strong id="prof-soc">---</strong></div>
+                            <div class="info-row"><span>Pays:</span> <strong id="prof-pays">Tunisie</strong></div>
+                        </div>
+                        
+                        <div class="info-card profile-settings">
+                            <label>Paramètres Sécurité</label>
+                            <div class="setting-item">
+                                <span>Clé API FastAPI</span>
+                                <input type="password" value="sd54f8ze4f6ze4f6ze4f" disabled>
+                                <button class="btn-small">Régénérer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bouton Mise à jour -->
+                <div style="margin-top:24px;text-align:center;">
+                    <button class="btn-primary" onclick="ouvrirModalMiseAJour()" style="padding:12px 35px;font-size:1rem;">✏️ Mettre à jour mon profil</button>
+                </div>
+            </section>
+
+            <!-- MODAL : Mise à jour du profil -->
+            <div id="updateProfileModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;justify-content:center;align-items:center;z-index:9999;padding:20px;">
+                <div style="background:#1e293b;border-radius:20px;padding:35px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);">
+                    <h3 style="color:#f8fafc;margin-bottom:24px;font-size:1.2rem;">✏️ Modifier mes informations</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                        <div class="input-group"><label>Nom</label><input type="text" id="upd-nom" placeholder="Nom"></div>
+                        <div class="input-group"><label>Prénom</label><input type="text" id="upd-prenom" placeholder="Prénom"></div>
+                        <div class="input-group"><label>Téléphone</label><input type="tel" id="upd-tel" placeholder="+216..."></div>
+                        <div class="input-group"><label>Pays</label><input type="text" id="upd-pays" placeholder="Tunisie"></div>
+                        <div class="input-group" style="grid-column:1/-1;"><label>Email</label><input type="email" id="upd-email" placeholder="email@..."></div>
+                        <div class="input-group"><label>Organisation</label><input type="text" id="upd-org" placeholder="Organisation"></div>
+                        <div class="input-group"><label>Société</label><input type="text" id="upd-soc" placeholder="Société"></div>
+                        <div class="input-group"><label>Date de Naissance</label><input type="date" id="upd-date"></div>
+                        <div class="input-group"><label>Genre</label>
+                            <select id="upd-genre" style="width:100%;padding:12px;background:#1e293b;border:1px solid #334155;border-radius:8px;color:white;">
+                                <option value="">Sélectionner</option>
+                                <option value="Homme">Homme</option>
+                                <option value="Femme">Femme</option>
+                            </select>
+                        </div>
+                    </div>
+                    <hr style="border-color:#334155;margin:20px 0;">
+                    <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:10px;">Laisser vide pour ne pas changer le mot de passe.</p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                        <div class="input-group"><label>Nouveau mot de passe</label><input type="password" id="upd-pass" placeholder="••••••••"></div>
+                        <div class="input-group"><label>Confirmer</label><input type="password" id="upd-pass-confirm" placeholder="••••••••"></div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:20px;">
+                        <button class="btn-primary" onclick="sauvegarderProfil()" style="flex:1;">💾 Sauvegarder</button>
+                        <button onclick="fermerModalMiseAJour()" style="flex:1;background:transparent;border:1px solid #475569;color:#94a3b8;padding:12px;border-radius:8px;cursor:pointer;">Annuler</button>
+                    </div>
+                </div>
+            </div>
+
+            <section id="section-analytics" class="dashboard-section hidden">
+                <!-- Header -->
+                <div class="dashboard-header-main">
+                    <h1>📊 Dashboard IA : <span class="live-blink">● LIVE MONITORING</span></h1>
+                    <div class="top-stats-bar">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Blocs HDFS: <span class="stat-value" id="top-total-hdfs" style="color: #6366f1; margin-left: 5px;">1,450</span></span>
+                        </div>
+                        <div class="stat-separator">|</div>
+                        <div class="stat-item">
+                            <span class="stat-label">Anomalies: <span class="stat-value text-red" id="top-anomalies" style="margin-left: 5px;">24</span></span>
+                        </div>
+                        <div class="stat-separator">|</div>
+                        <div class="stat-item">
+                            <span class="stat-label">Applications Spark: <span class="stat-value text-purple" id="top-spark-apps" style="margin-left: 5px;">890</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== GLOBAL WINNER BANNER ===== -->
+                <div id="global-winner-banner" style="
+                    background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(99,102,241,0.1));
+                    border: 1px solid rgba(168,85,247,0.4);
+                    border-radius: 14px; padding: 18px 28px;
+                    display: flex; align-items: center; justify-content: space-between;
+                    margin-bottom: 28px; flex-wrap: wrap; gap: 12px;">
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <span style="font-size:2rem;">🏆</span>
+                        <div>
+                            <div style="font-size:0.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;">Meilleur Modèle Global</div>
+                            <div id="global-winner-name" style="font-size:1.4rem;font-weight:800;color:#fbbf24;">LogBERT</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:30px;flex-wrap:wrap;">
+                        <div style="text-align:center;">
+                            <div style="font-size:0.7rem;color:#94a3b8;">HDFS Accuracy</div>
+                            <div id="banner-hdfs-acc" style="font-size:1.2rem;font-weight:700;color:#34d399;">96.8%</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.7rem;color:#94a3b8;">HDFS F1-Score</div>
+                            <div id="banner-hdfs-f1" style="font-size:1.2rem;font-weight:700;color:#34d399;">96.1%</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.7rem;color:#94a3b8;">Spark Accuracy</div>
+                            <div id="banner-spark-acc" style="font-size:1.2rem;font-weight:700;color:#a855f7;">95.1%</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:0.7rem;color:#94a3b8;">Spark F1-Score</div>
+                            <div id="banner-spark-f1" style="font-size:1.2rem;font-weight:700;color:#a855f7;">94.7%</div>
+                        </div>
+                    </div>
+                    <div id="banner-loading" style="font-size:0.8rem;color:#64748b;font-style:italic;">
+                        ⏳ Chargement des métriques…
+                    </div>
+                </div>
+
+                <!-- ===== TWO COLUMNS: HDFS & SPARK ===== -->
+                <div class="datasets-container">
+
+                    <!-- ── HDFS COLUMN ── -->
+                    <div class="dataset-column">
+                        <h2 class="dataset-title">📁 Dataset HDFS</h2>
+
+                        <!-- Score Cards -->
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+                            <div id="hdfs-bilstm-card" style="background:#0f172a;border-radius:10px;padding:14px;border-left:3px solid #6366f1;">
+                                <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">BiLSTM</div>
+                                <div style="font-size:1.5rem;font-weight:800;color:#6366f1;" id="hdfs-bilstm">94.2%</div>
+                                <div style="font-size:0.72rem;color:#64748b;" id="hdfs-bilstm-f1">F1: 93.5%</div>
+                            </div>
+                            <div id="hdfs-logbert-card" style="background:#0f172a;border-radius:10px;padding:14px;border-left:3px solid #fbbf24;box-shadow:0 0 12px rgba(251,191,36,0.15);">
+                                <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">LogBERT 🏆</div>
+                                <div style="font-size:1.5rem;font-weight:800;color:#fbbf24;" id="hdfs-logbert">96.8%</div>
+                                <div style="font-size:0.72rem;color:#64748b;" id="hdfs-logbert-f1">F1: 96.1%</div>
+                            </div>
+                        </div>
+
+                        <!-- Full metrics bar comparison -->
+                        <div style="background:#0f172a;border-radius:10px;padding:16px;margin-bottom:14px;">
+                            <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Métriques Complètes</div>
+                            <div id="hdfs-metrics-bars"></div>
+                        </div>
+
+                        <!-- Chart: training convergence -->
+                        <div class="chart-box">
+                            <canvas id="hdfs-convergence-chart" height="120"></canvas>
+                            <p class="chart-caption">Courbes de Convergence (Val F1 par époque)</p>
+                        </div>
+
+                        <!-- Chart: radar / bar -->
+                        <div class="chart-box">
+                            <canvas id="hdfs-bar-chart" height="120"></canvas>
+                            <p class="chart-caption">Comparaison Précision / Recall / F1 / AUC</p>
+                        </div>
+                    </div>
+
+                    <!-- ── SPARK COLUMN ── -->
+                    <div class="dataset-column">
+                        <h2 class="dataset-title">⚡ Dataset Spark</h2>
+
+                        <!-- Score Cards -->
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+                            <div id="spark-bilstm-card" style="background:#0f172a;border-radius:10px;padding:14px;border-left:3px solid #6366f1;">
+                                <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">BiLSTM</div>
+                                <div style="font-size:1.5rem;font-weight:800;color:#6366f1;" id="spark-bilstm">92.5%</div>
+                                <div style="font-size:0.72rem;color:#64748b;" id="spark-bilstm-f1">F1: 91.8%</div>
+                            </div>
+                            <div id="spark-logbert-card" style="background:#0f172a;border-radius:10px;padding:14px;border-left:3px solid #fbbf24;box-shadow:0 0 12px rgba(251,191,36,0.15);">
+                                <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;">LogBERT 🏆</div>
+                                <div style="font-size:1.5rem;font-weight:800;color:#fbbf24;" id="spark-logbert">95.1%</div>
+                                <div style="font-size:0.72rem;color:#64748b;" id="spark-logbert-f1">F1: 94.7%</div>
+                            </div>
+                        </div>
+
+                        <!-- Full metrics bar comparison -->
+                        <div style="background:#0f172a;border-radius:10px;padding:16px;margin-bottom:14px;">
+                            <div style="font-size:0.75rem;color:#94a3b8;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Métriques Complètes</div>
+                            <div id="spark-metrics-bars"></div>
+                        </div>
+
+                        <!-- Chart: training convergence -->
+                        <div class="chart-box">
+                            <canvas id="spark-convergence-chart" height="120"></canvas>
+                            <p class="chart-caption">Courbes de Convergence (Val F1 par époque)</p>
+                        </div>
+
+                        <!-- Chart: bar -->
+                        <div class="chart-box">
+                            <canvas id="spark-bar-chart" height="120"></canvas>
+                            <p class="chart-caption">Comparaison Précision / Recall / F1 / AUC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CROSS-DATASET COMPARISON ===== -->
+                <div style="background:#1e293b;border-radius:14px;padding:24px;margin-top:24px;border:1px solid rgba(255,255,255,0.05);">
+                    <h3 style="margin:0 0 18px;color:#f8fafc;font-size:1rem;">⚖️ Comparaison Globale — BiLSTM vs LogBERT (HDFS + Spark)</h3>
+                    <canvas id="global-compare-chart" height="80"></canvas>
+                </div>
+            </section>
+
+            <section id="section-prediction" class="dashboard-section hidden">
+                <div class="prediction-wrapper">
+                    <div class="prediction-info">
+                        <h1>🔮 Prédiction Live</h1>
+                        <p>Collez une ligne de log HDFS brute pour identifier une menace potentielle via notre modèle entraîné.</p>
+                    </div>
+
+                    <div class="input-container">
+                        <textarea id="logInputDashboard" placeholder="Ex: 081109 203518 143 INFO dfs.DataNode$DataXceiver..."></textarea>
+                        <div class="input-footer">
+                            <button class="btn-clear" onclick="document.getElementById('logInputDashboard').value=''">Effacer</button>
+                            <button class="btn-primary" onclick="runDashboardPrediction()">Lancer l'Analyse</button>
+                        </div>
+                    </div>
+
+                    <div id="predictionResult" class="result-card hidden">
+                        <div class="res-score">
+                            <span id="probValue">--%</span>
+                            <label>Score d'Anomalie</label>
+                        </div>
+                        <div class="res-msg">
+                            <p id="recommendation">Analyse en attente...</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-section">
+                        
+                         <h3>Importer un fichier de Logs (.txt, .log)</h3>
+                         <input type="file" id="logFile" accept=".txt,.log">
+                         <button id="btnAnalyserFichier">Lancer l'analyse du fichier</button>
+                    </div>
+
+                    <div id="fileResultCard" style="display: none; margin-top: 20px; padding: 20px; background-color: #1e293b; border: 1px solid #38bdf8; border-radius: 8px; color: #fff;">
+                        <h3 style="margin-top: 0; color: #38bdf8; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                            📁 Rapport d'Analyse du Fichier Spécifié
+                        </h3>
+                        
+                        <div style="width: 100%; background-color: #334155; height: 10px; border-radius: 5px; margin: 15px 0; overflow: hidden;">
+                            <div id="fileProgressBar" style="width: 0%; background-color: #38bdf8; height: 100%; transition: width 0.2s ease;"></div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px; text-align: center;">
+                            <div style="padding: 10px; background: #0f172a; border-radius: 6px;">
+                                <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">Lignes Totales</p>
+                                <h4 id="fileTotalLines" style="margin: 5px 0 0 0; font-size: 1.4rem; color: #fff;">0</h4>
+                            </div>
+                            <div style="padding: 10px; background: #0f172a; border-radius: 6px; border-bottom: 3px solid #10b981;">
+                                <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">Flux Sécurisés</p>
+                                <h4 id="fileNormalCount" style="margin: 5px 0 0 0; font-size: 1.4rem; color: #10b981;">0</h4>
+                            </div>
+                            <div style="padding: 10px; background: #0f172a; border-radius: 6px; border-bottom: 3px solid #ef4444;">
+                                <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">Anomalies</p>
+                                <h4 id="fileAnomalyCount" style="margin: 5px 0 0 0; font-size: 1.4rem; color: #ef4444;">0</h4>
+                            </div>
+                        </div>
+                        <p id="fileStatusMessage" style="margin: 15px 0 0 0; font-size: 0.9rem; color: #38bdf8; font-weight: 500; text-align: center;">
+                            ⏳ En attente du traitement des logs...
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="section-history" class="dashboard-section hidden">
+                <div class="history-view">
+                    <div class="table-header">
+                        <h1>📜 Historique des Analyses <span id="history-count" style="font-size:0.9rem;background:rgba(168,85,247,0.15);color:#a855f7;padding:4px 12px;border-radius:20px;margin-left:10px;font-weight:600;">0</span></h1>
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                            <input type="text" placeholder="Rechercher un log..." class="search-log">
+                            <button onclick="supprimerSelectionHistorique()" style="background:rgba(239,68,68,0.15);border:1px solid #ef4444;color:#ef4444;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap;">🗑️ Supprimer sélection</button>
+                            <button onclick="viderToutHistorique()" style="background:rgba(239,68,68,0.25);border:1px solid #ef4444;color:#ef4444;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;white-space:nowrap;">🔥 Vider tout</button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-wrapper">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px;text-align:center;"><input type="checkbox" id="select-all-history" onchange="toggleSelectAllHistory(this)" title="Tout sélectionner"></th>
+                                    <th style="width:50px;text-align:center;">#</th>
+                                    <th>Date / Heure</th>
+                                    <th>Log Analysé</th>
+                                    <th>Score</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

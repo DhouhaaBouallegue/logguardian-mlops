@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogGuardian | Réinitialisation du mot de passe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-box">
+
+            <!-- En-tête -->
+            <div class="auth-header">
+                <div class="logo">Log<span>Guardian</span></div>
+                <p style="color:#94a3b8;font-size:0.9rem;margin-top:10px;">Réinitialisation du mot de passe</p>
+            </div>
+
+            <!-- Étape 1 : Saisie identifiant + nouveau mot de passe -->
+            <div id="step-form">
+                <div class="input-group">
+                    <label>Email ou Numéro de téléphone</label>
+                    <input type="text" id="reset-identifier" placeholder="john@company.com  ou  +216..." required>
+                </div>
+
+                <div class="input-group">
+                    <label>Nouveau mot de passe</label>
+                    <input type="password" id="reset-new-pass" placeholder="••••••••" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirmer le nouveau mot de passe</label>
+                    <input type="password" id="reset-confirm-pass" placeholder="••••••••" required>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div id="reset-error" style="display:none;color:#ef4444;font-size:0.85rem;margin-bottom:12px;padding:10px;background:rgba(239,68,68,0.1);border-radius:8px;"></div>
+
+                <button class="btn-primary" onclick="submitReset()" id="btn-reset" style="width:100%;margin-top:8px;">
+                    Réinitialiser le mot de passe
+                </button>
+
+                <div style="text-align:center;margin-top:14px;">
+                    <button type="button" class="btn-forgot-btn" onclick="window.location.href='auth.html'">← Retour à la connexion</button>
+                </div>
+            </div>
+
+            <!-- Étape 2 : Confirmation succès -->
+            <div id="step-success" style="display:none;text-align:center;padding:20px 0;">
+                <div style="font-size:3rem;margin-bottom:16px;">✅</div>
+                <h3 style="color:#10b981;margin-bottom:10px;">Mot de passe réinitialisé !</h3>
+                <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:8px;">
+                    Votre mot de passe a été mis à jour avec succès.
+                </p>
+                <p id="redirect-msg" style="color:#64748b;font-size:0.85rem;margin-bottom:24px;">
+                    Redirection automatique dans <span id="countdown">3</span> secondes...
+                </p>
+                <button type="button" class="btn-primary" onclick="window.location.href='auth.html'" style="padding:12px 30px;">
+                    Se connecter maintenant
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const RESET_API_URL = "http://localhost:8000";
+
+        async function submitReset() {
+            const identifier  = document.getElementById('reset-identifier').value.trim();
+            const newPass     = document.getElementById('reset-new-pass').value;
+            const confirmPass = document.getElementById('reset-confirm-pass').value;
+            const errorDiv    = document.getElementById('reset-error');
+            const btn         = document.getElementById('btn-reset');
+
+            // Validations
+            errorDiv.style.display = 'none';
+
+            if (!identifier) {
+                showError("Veuillez saisir votre email ou numéro de téléphone.");
+                return;
+            }
+            if (!newPass) {
+                showError("Veuillez saisir un nouveau mot de passe.");
+                return;
+            }
+            if (newPass.length < 6) {
+                showError("Le mot de passe doit contenir au moins 6 caractères.");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showError("Les mots de passe ne correspondent pas.");
+                return;
+            }
+
+            btn.textContent = "⏳ En cours...";
+            btn.disabled = true;
+
+            const isEmail = identifier.includes('@');
+            const payload = isEmail
+                ? { email: identifier, new_password: newPass }
+                : { telephone: identifier, new_password: newPass };
+
+            try {
+                const response = await fetch(`${RESET_API_URL}/api/reset-password`, {
+                    method:  "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body:    JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Erreur lors de la réinitialisation.");
+                }
+
+                // Afficher l'écran de succès + redirection automatique après 3s
+                document.getElementById('step-form').style.display = 'none';
+                document.getElementById('step-success').style.display = 'block';
+
+                let secondes = 3;
+                const countdownEl = document.getElementById('countdown');
+                const timer = setInterval(function() {
+                    secondes--;
+                    if (countdownEl) countdownEl.textContent = secondes;
+                    if (secondes <= 0) {
+                        clearInterval(timer);
+                        window.location.href = 'auth.html';
+                    }
+                }, 1000);
+
+            } catch (error) {
+                showError(error.message);
+                btn.textContent = "Réinitialiser le mot de passe";
+                btn.disabled = false;
+            }
+        }
+
+        function showError(msg) {
+            const errorDiv = document.getElementById('reset-error');
+            errorDiv.textContent = "❌ " + msg;
+            errorDiv.style.display = 'block';
+        }
+
+        // Permettre la soumission avec Entrée
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') submitReset();
+        });
+    </script>
+</body>
+</html>

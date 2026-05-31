@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1778928847739
+current_stage: Staging
+description: null
+last_updated_timestamp: 1778928847759
+name: Spark_Incident_Detector
+run_id: afb9d3e9ca884a638a0652d1fe1ab888
+run_link: null
+source: file:C:\Users\boura\pfev2\scripts\mlruns/517046724461578340/afb9d3e9ca884a638a0652d1fe1ab888/artifacts/production_model
+status: READY
+status_message: null
+storage_location: file:C:\Users\boura\pfev2\scripts\mlruns/517046724461578340/afb9d3e9ca884a638a0652d1fe1ab888/artifacts/production_model
+user_id: null
+version: 1
