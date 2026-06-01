@@ -2,14 +2,21 @@
 *.db
 *.db-journal
 
-# Python
+# Python et environnements
 __pycache__/
 *.pyc
-
-# Environnement virtuel
 venv/
 .venv/
 
-# Fichiers système
-.DS_Store
-Thumbs.db
+# Dossiers lourds de données (PFE)
+datasets/
+scripts/spark_parsed_sequences/
+scripts/outputs/
+scripts/docker/wheels/
+
+# Extensions lourdes ou logs
+*.log
+*.csv
+*.pkl
+*.npz
+*.whl
